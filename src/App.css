@@ -1,0 +1,139 @@
+#center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  min-height: 100dvh;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Brilho difuso atrás do texto, puxando o roxo da marca. */
+#center::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -30%;
+  inset-inline-start: -10%;
+  width: 40rem;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #aa3bff26, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.status::before {
+  content: "";
+  width: 0.45rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #3ddc97;
+  box-shadow: 0 0 0 3px #3ddc9733;
+}
+
+#center h1 {
+  font-size: clamp(2.25rem, 7vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.role {
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+#center p {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.links a {
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.links a.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.links a.primary:hover {
+  color: #fff;
+  box-shadow: 0 8px 24px #aa3bff40;
+}
+
+/* Entrada suave, escalonada por elemento. */
+#center > * {
+  animation: rise 0.6s both;
+}
+
+#center > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+#center > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+#center > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+#center > :nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .links a:hover {
+    transform: none;
+  }
+}

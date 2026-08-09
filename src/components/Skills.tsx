@@ -1,0 +1,48 @@
+import { api } from "../lib/api.ts";
+import { useApi } from "../hooks/useApi.ts";
+import type { Skill } from "../types.ts";
+import { Section } from "./Section.tsx";
+import { Empty, ErrorNote, Loading } from "./State.tsx";
+
+/** Mantém a ordem que a API devolveu, agrupando por categoria. */
+function groupByCategory(skills: Skill[]): [string, Skill[]][] {
+  const groups = new Map<string, Skill[]>();
+
+  for (const skill of skills) {
+    const group = groups.get(skill.category_label) ?? [];
+
+    group.push(skill);
+    groups.set(skill.category_label, group);
+  }
+
+  return [...groups];
+}
+
+export function Skills() {
+  const { data: skills, error, loading } = useApi(api.getSkills);
+
+  return (
+    <Section id="skills" title="Tecnologias">
+      {loading && <Loading />}
+      {error && <ErrorNote message={error} />}
+      {skills?.length === 0 && <Empty message="Nenhuma skill cadastrada." />}
+
+      {skills && skills.length > 0 && (
+        <div className="skill-groups">
+          {groupByCategory(skills).map(([label, group]) => (
+            <div key={label} className="skill-group">
+              <h3>{label}</h3>
+              <ul className="tags">
+                {group.map((skill) => (
+                  <li key={skill.id} className="tag">
+                    {skill.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </Section>
+  );
+}

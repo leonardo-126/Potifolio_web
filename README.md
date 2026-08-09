@@ -11,10 +11,22 @@ Vite. Consome a API em [`../Potifolio_api`](../Potifolio_api).
 
 ```bash
 npm install
+cp .env.example .env
 npm run dev
 ```
 
-O site sobe em `http://localhost:5173`.
+O site sobe em `http://localhost:5173` e espera a API em `VITE_API_URL`
+(padrão `http://localhost:8000/api`) — suba a API antes, senão as seções
+mostram erro de carregamento.
+
+## Estrutura
+
+| Caminho           | Conteúdo                                              |
+| ----------------- | ----------------------------------------------------- |
+| `src/lib/api.ts`  | Cliente HTTP da API, desembrulha o `data` dos resources |
+| `src/types.ts`    | Tipos espelhando os resources da API                  |
+| `src/hooks/`      | `useApi` — carrega um recurso com loading e erro       |
+| `src/components/` | Uma seção por arquivo (hero, projetos, skills, etc.)  |
 
 ## Scripts
 

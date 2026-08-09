@@ -1,0 +1,48 @@
+import { api } from "../lib/api.ts";
+import { useApi } from "../hooks/useApi.ts";
+import { ErrorNote, Loading } from "./State.tsx";
+
+export function Hero() {
+  const { data: profile, error, loading } = useApi(api.getProfile);
+
+  return (
+    <header id="inicio" className="hero">
+      {loading && <Loading label="Carregando perfil…" />}
+      {error && <ErrorNote message={error} />}
+
+      {profile && (
+        <>
+          {profile.available && (
+            <span className="status">
+              {profile.availability_note ?? "Disponível para novos projetos"}
+            </span>
+          )}
+          <span className="role">{profile.headline}</span>
+          <h1>{profile.name}</h1>
+          <p>{profile.bio}</p>
+
+          <nav className="links" aria-label="Contato">
+            <a className="primary" href={`mailto:${profile.email}`}>
+              Fale comigo
+            </a>
+            {profile.socials.map((social) => (
+              <a
+                key={social.url}
+                href={social.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {social.label}
+              </a>
+            ))}
+            {profile.resume_url && (
+              <a href={profile.resume_url} target="_blank" rel="noreferrer">
+                Currículo
+              </a>
+            )}
+          </nav>
+        </>
+      )}
+    </header>
+  );
+}

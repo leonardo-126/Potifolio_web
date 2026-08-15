@@ -1,26 +1,35 @@
+import { Route, Routes } from "react-router";
 import "./App.css";
-import { Hero } from "./components/Hero.tsx";
-import { Skills } from "./components/Skills.tsx";
-import { Projects } from "./components/Projects.tsx";
-import { Experiences } from "./components/Experiences.tsx";
-import { Contact } from "./components/Contact.tsx";
+import "./admin.css";
+import { RequireAuth } from "./auth/RequireAuth.tsx";
+import { AdminLayout } from "./pages/admin/AdminLayout.tsx";
+import { ExperiencesPage } from "./pages/admin/ExperiencesPage.tsx";
+import { MessagesPage } from "./pages/admin/MessagesPage.tsx";
+import { ProfilePage } from "./pages/admin/ProfilePage.tsx";
+import { ProjectsPage } from "./pages/admin/ProjectsPage.tsx";
+import { SkillsPage } from "./pages/admin/SkillsPage.tsx";
+import { Login } from "./pages/Login.tsx";
+import { NotFound } from "./pages/NotFound.tsx";
+import { Portfolio } from "./pages/Portfolio.tsx";
 
 function App() {
   return (
-    <div className="page">
-      <Hero />
+    <Routes>
+      <Route path="/" element={<Portfolio />} />
+      <Route path="/login" element={<Login />} />
 
-      <main>
-        <Projects />
-        <Skills />
-        <Experiences />
-        <Contact />
-      </main>
+      <Route element={<RequireAuth />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<ProfilePage />} />
+          <Route path="projetos" element={<ProjectsPage />} />
+          <Route path="skills" element={<SkillsPage />} />
+          <Route path="experiencias" element={<ExperiencesPage />} />
+          <Route path="mensagens" element={<MessagesPage />} />
+        </Route>
+      </Route>
 
-      <footer className="footer">
-        <p>Feito com Laravel e React.</p>
-      </footer>
-    </div>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 

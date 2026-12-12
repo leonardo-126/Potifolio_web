@@ -11,11 +11,13 @@ import { SkillsPage } from "./pages/admin/SkillsPage.tsx";
 import { Login } from "./pages/Login.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { Portfolio } from "./pages/Portfolio.tsx";
+import { ProjectPage } from "./pages/ProjectPage.tsx";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Portfolio />} />
+      <Route path="/projetos/:slug" element={<ProjectPage />} />
       <Route path="/login" element={<Login />} />
 
       <Route element={<RequireAuth />}>

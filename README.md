@@ -24,6 +24,7 @@ mostram erro de carregamento.
 | Rota                   | Conteúdo                                    |
 | ---------------------- | ------------------------------------------- |
 | `/`                    | O portfólio                                 |
+| `/projetos/:slug`      | Página de um projeto publicado              |
 | `/login`               | Entrada do painel                           |
 | `/admin`               | Perfil (aba inicial do painel)              |
 | `/admin/projetos`      | Projetos, inclusive rascunhos               |

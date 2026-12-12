@@ -2,23 +2,31 @@ import { Contact } from "../components/Contact.tsx";
 import { Experiences } from "../components/Experiences.tsx";
 import { Hero } from "../components/Hero.tsx";
 import { Projects } from "../components/Projects.tsx";
+import { SiteNav } from "../components/SiteNav.tsx";
 import { Skills } from "../components/Skills.tsx";
+import { useScrollToHash } from "../hooks/useScrollToHash.ts";
 
 export function Portfolio() {
+  useScrollToHash();
+
   return (
-    <div className="page">
-      <Hero />
+    <>
+      <SiteNav />
 
-      <main>
-        <Projects />
-        <Skills />
-        <Experiences />
-        <Contact />
-      </main>
+      <div className="page">
+        <Hero />
 
-      <footer className="footer">
-        <p>Feito com Laravel e React.</p>
-      </footer>
-    </div>
+        <main>
+          <Projects />
+          <Skills />
+          <Experiences />
+          <Contact />
+        </main>
+
+        <footer className="footer">
+          <p>Feito com Laravel e React.</p>
+        </footer>
+      </div>
+    </>
   );
 }

@@ -124,7 +124,8 @@ export const api = {
   getProfile: () => get<Profile>("/profile"),
   getSkills: () => get<Skill[]>("/skills"),
   getProjects: () => get<Project[]>("/projects"),
-  getProject: (slug: string) => get<Project>(`/projects/${slug}`),
+  getProject: (slug: string) =>
+    get<Project>(`/projects/${encodeURIComponent(slug)}`),
   getExperiences: () => get<Experience[]>("/experiences"),
   sendContact: (input: ContactInput) =>
     request<{ message: string }>("/contact", write("POST", input)),

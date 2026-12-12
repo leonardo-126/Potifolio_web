@@ -1,7 +1,52 @@
+/* Altura da barra de navegação; o hero e as âncoras descontam dela. */
+:root {
+  --nav-h: 3.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .page {
   max-width: 46rem;
   margin-inline: auto;
   padding: 2rem 1.5rem 4rem;
+}
+
+/* --------------------------------------------------------- navegação --- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: #08060dcc;
+  backdrop-filter: blur(12px);
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 46rem;
+  height: var(--nav-h);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.site-nav a {
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.site-nav a:hover {
+  color: var(--text);
 }
 
 /* ---------------------------------------------------------------- hero --- */
@@ -12,17 +57,18 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 1.25rem;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--nav-h) - 2rem);
   justify-content: center;
 }
 
-/* Brilho difuso atrás do texto, puxando o roxo da marca. */
+/* Brilho difuso atrás do texto, puxando o roxo da marca. No celular a largura
+ * acompanha o hero, senão o brilho vaza à direita e a página rola de lado. */
 .hero::before {
   content: "";
   position: absolute;
   inset-block-start: -20%;
   inset-inline-start: -20%;
-  width: 40rem;
+  width: min(40rem, 120%);
   aspect-ratio: 1;
   background: radial-gradient(circle, #aa3bff26, transparent 70%);
   pointer-events: none;
@@ -111,6 +157,7 @@ button.primary {
 .section {
   padding-block: 3.5rem;
   border-top: 1px solid var(--border);
+  scroll-margin-top: var(--nav-h);
 }
 
 .section-title {
@@ -171,6 +218,7 @@ button.primary {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -196,6 +244,29 @@ button.primary {
 .card-head h3 {
   font-size: 1.15rem;
   font-weight: 600;
+  transition: color 0.2s;
+}
+
+.card:hover h3 {
+  color: var(--accent);
+}
+
+/* O título é o link do card: o ::after estica a área clicável pelo card todo. */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-cover,
+.project-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--bg);
 }
 
 .year {
@@ -210,6 +281,8 @@ button.primary {
 }
 
 .card-links {
+  position: relative;
+  z-index: 1;
   display: flex;
   gap: 1rem;
   font-size: 0.9rem;
@@ -327,6 +400,84 @@ button.primary:hover:not(:disabled) {
 button.primary:disabled {
   opacity: 0.6;
   cursor: progress;
+}
+
+/* ------------------------------------------------- página de projeto --- */
+
+.project-back {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.project-back:hover {
+  color: var(--accent);
+}
+
+.project {
+  display: grid;
+  gap: 2.5rem;
+  animation: rise 0.6s both;
+}
+
+.project-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.project-head h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.project-summary {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  text-wrap: pretty;
+}
+
+.project-head .links {
+  margin-top: 0.25rem;
+}
+
+.project-cover {
+  border-radius: 0.9rem;
+}
+
+.project-description {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.project-description p {
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.project .section-title {
+  margin-bottom: 1rem;
+}
+
+.project-missing {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.project-missing h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.project-missing p {
+  color: var(--muted);
 }
 
 /* ------------------------------------------------------------ rodapé --- */

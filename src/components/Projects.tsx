@@ -1,5 +1,7 @@
+import { Link } from "react-router";
 import { api } from "../lib/api.ts";
 import { useApi } from "../hooks/useApi.ts";
+import { Cover } from "./Cover.tsx";
 import { Section } from "./Section.tsx";
 import { Empty, ErrorNote, Loading } from "./State.tsx";
 
@@ -16,8 +18,20 @@ export function Projects() {
         <ul className="cards">
           {projects.map((project) => (
             <li key={project.id} className="card">
+              {project.cover_url && (
+                <Cover src={project.cover_url} className="card-cover" />
+              )}
+
               <div className="card-head">
-                <h3>{project.title}</h3>
+                <h3>
+                  {/* Cobre o card inteiro via ::after; os links externos ficam por cima. */}
+                  <Link
+                    className="card-link"
+                    to={`/projetos/${encodeURIComponent(project.slug)}`}
+                  >
+                    {project.title}
+                  </Link>
+                </h3>
                 {project.year && <span className="year">{project.year}</span>}
               </div>
 

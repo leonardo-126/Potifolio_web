@@ -4,6 +4,8 @@ import { ApiError } from "../lib/api.ts";
 type State<T> = {
   data: T | null;
   error: string | null;
+  /** Status HTTP da falha (0 se a API nem respondeu); `null` sem erro. */
+  status: number | null;
   loading: boolean;
 };
 
@@ -17,6 +19,7 @@ export function useApi<T>(load: () => Promise<T>): State<T> {
   const [state, setState] = useState<State<T>>({
     data: null,
     error: null,
+    status: null,
     loading: true,
   });
 
@@ -25,7 +28,7 @@ export function useApi<T>(load: () => Promise<T>): State<T> {
 
     load()
       .then((data) => {
-        if (active) setState({ data, error: null, loading: false });
+        if (active) setState({ data, error: null, status: null, loading: false });
       })
       .catch((error: unknown) => {
         if (!active) return;
@@ -36,6 +39,7 @@ export function useApi<T>(load: () => Promise<T>): State<T> {
             error instanceof ApiError
               ? error.message
               : "Não foi possível carregar os dados.",
+          status: error instanceof ApiError ? error.status : null,
           loading: false,
         });
       });

@@ -133,7 +133,9 @@
   gap: 0.5rem;
 }
 
-.tag {
+/* Escopo no painel: o admin.css é global, e um `.tag` solto sobrescrevia as
+ * tags do site público. */
+.admin .tag {
   display: inline-block;
   margin-inline-start: 0.5rem;
   padding: 0.1rem 0.5rem;
@@ -145,7 +147,7 @@
   letter-spacing: 0.04em;
 }
 
-.tag-on {
+.admin .tag-on {
   border-color: var(--accent);
   color: var(--accent);
 }

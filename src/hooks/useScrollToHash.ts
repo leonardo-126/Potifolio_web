@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
+import type { NavState } from "../lib/nav.ts";
 
 /** Gestos que indicam que a pessoa assumiu a rolagem. */
 const INTERACAO = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
@@ -16,12 +17,17 @@ const JANELA_MS = 4000;
  * As seções buscam os dados depois de montar, e o que carrega acima da âncora
  * a empurra para baixo. Por isso o alinhamento é refeito a cada mudança de
  * tamanho da página, até a pessoa interagir ou a janela de tempo acabar.
+ *
+ * Navegações marcadas com `semRolar` (a troca de filtro dos projetos) mudam a
+ * URL sem mexer na rolagem.
  */
 export function useScrollToHash() {
-  const { hash, key } = useLocation();
+  const { hash, key, state } = useLocation();
+  const semRolar = (state as NavState | null)?.semRolar ?? false;
 
   useEffect(() => {
-    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    const target =
+      hash && !semRolar ? document.getElementById(hash.slice(1)) : null;
     if (!target) return;
 
     const observer = new ResizeObserver(() => target.scrollIntoView());
@@ -39,5 +45,5 @@ export function useScrollToHash() {
     }
 
     return stop;
-  }, [hash, key]);
+  }, [hash, key, semRolar]);
 }

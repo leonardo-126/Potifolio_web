@@ -1,10 +1,11 @@
 import { useCallback, useEffect } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import { Cover } from "../components/Cover.tsx";
 import { SiteNav } from "../components/SiteNav.tsx";
 import { ErrorNote, Loading } from "../components/State.tsx";
 import { useApi } from "../hooks/useApi.ts";
 import { api } from "../lib/api.ts";
+import type { NavState } from "../lib/nav.ts";
 
 export function ProjectPage() {
   const { slug = "" } = useParams();
@@ -17,6 +18,9 @@ export function ProjectPage() {
 function ProjectDetail({ slug }: { slug: string }) {
   const load = useCallback(() => api.getProject(slug), [slug]);
   const { data: project, error, status, loading } = useApi(load);
+
+  // Quem veio da lista filtrada (`?tech=react`) volta para ela.
+  const lista = (useLocation().state as NavState | null)?.lista ?? "";
 
   // Quem chega de um card vem com a rolagem lá no meio do portfólio.
   useEffect(() => {
@@ -39,7 +43,7 @@ function ProjectDetail({ slug }: { slug: string }) {
       <SiteNav />
 
       <div className="page">
-        <Link className="project-back" to="/#projetos">
+        <Link className="project-back" to={`/${lista}#projetos`}>
           ← Todos os projetos
         </Link>
 

@@ -49,6 +49,13 @@
   color: var(--text);
 }
 
+/* Seção que está na tela (`useSecaoAtual`). */
+.site-nav a[aria-current] {
+  color: var(--text);
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.45em;
+}
+
 /* ---------------------------------------------------------------- hero --- */
 
 .hero {

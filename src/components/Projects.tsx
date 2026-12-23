@@ -3,6 +3,7 @@ import { api } from "../lib/api.ts";
 import type { NavState } from "../lib/nav.ts";
 import { useApi } from "../hooks/useApi.ts";
 import type { Project } from "../types.ts";
+import { useReveal } from "../hooks/useReveal.ts";
 import { Cover } from "./Cover.tsx";
 import { Section } from "./Section.tsx";
 import { Empty, ErrorNote, Loading } from "./State.tsx";
@@ -124,8 +125,28 @@ export function Projects() {
               </button>
             </p>
           ) : (
-            <ul className="cards">
-              {visible.map((project) => (
+            <CardList projects={visible} lista={lista} selected={selected} />
+          )}
+        </>
+      )}
+    </Section>
+  );
+}
+
+function CardList({
+  projects,
+  lista,
+  selected,
+}: {
+  projects: Project[];
+  lista: NavState;
+  selected: string | null;
+}) {
+  const ref = useReveal<HTMLUListElement>(1);
+
+  return (
+    <ul ref={ref} className="cards reveal-stagger">
+      {projects.map((project) => (
                 <li key={project.id} className="card">
                   {project.cover_url && (
                     <Cover src={project.cover_url} className="card-cover" />
@@ -179,11 +200,7 @@ export function Projects() {
                     )}
                   </div>
                 </li>
-              ))}
-            </ul>
-          )}
-        </>
-      )}
-    </Section>
+      ))}
+    </ul>
   );
 }

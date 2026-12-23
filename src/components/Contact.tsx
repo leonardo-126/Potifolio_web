@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { ApiError, api } from "../lib/api.ts";
+import { useReveal } from "../hooks/useReveal.ts";
 import { Section } from "./Section.tsx";
 
 type Status = "idle" | "sending" | "sent";
@@ -45,7 +46,37 @@ export function Contact() {
 
   return (
     <Section id="contato" title="Contato">
-      <form className="form" onSubmit={submit} noValidate>
+      <ContactForm
+        form={form}
+        status={status}
+        errors={errors}
+        failure={failure}
+        update={update}
+        submit={submit}
+      />
+    </Section>
+  );
+}
+
+function ContactForm({
+  form,
+  status,
+  errors,
+  failure,
+  update,
+  submit,
+}: {
+  form: typeof EMPTY;
+  status: Status;
+  errors: Record<string, string[]>;
+  failure: string | null;
+  update: (field: keyof typeof EMPTY, value: string) => void;
+  submit: (event: FormEvent) => void;
+}) {
+  const ref = useReveal<HTMLFormElement>(1);
+
+  return (
+    <form ref={ref} className="form reveal-stagger" onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor="name">Nome</label>
           <input
@@ -111,7 +142,6 @@ export function Contact() {
             {failure}
           </p>
         )}
-      </form>
-    </Section>
+    </form>
   );
 }

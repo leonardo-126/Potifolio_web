@@ -1,5 +1,6 @@
 import { api } from "../lib/api.ts";
 import { useApi } from "../hooks/useApi.ts";
+import { useReveal } from "../hooks/useReveal.ts";
 import type { Experience } from "../types.ts";
 import { Section } from "./Section.tsx";
 import { Empty, ErrorNote, Loading } from "./State.tsx";
@@ -31,8 +32,18 @@ export function Experiences() {
       )}
 
       {experiences && experiences.length > 0 && (
-        <ol className="timeline">
-          {experiences.map((experience) => (
+        <Timeline experiences={experiences} />
+      )}
+    </Section>
+  );
+}
+
+function Timeline({ experiences }: { experiences: Experience[] }) {
+  const ref = useReveal<HTMLOListElement>(1);
+
+  return (
+    <ol ref={ref} className="timeline reveal-stagger">
+      {experiences.map((experience) => (
             <li key={experience.id} className="timeline-item">
               <span className="period">{period(experience)}</span>
 
@@ -66,9 +77,7 @@ export function Experiences() {
                 </ul>
               )}
             </li>
-          ))}
-        </ol>
-      )}
-    </Section>
+      ))}
+    </ol>
   );
 }

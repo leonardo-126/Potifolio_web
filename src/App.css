@@ -102,6 +102,12 @@
   border-radius: 50%;
   background: #3ddc97;
   box-shadow: 0 0 0 3px #3ddc9733;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px #3ddc9733; }
+  50% { box-shadow: 0 0 0 6px #3ddc9722; }
 }
 
 .hero h1 {
@@ -583,6 +589,31 @@ button.primary:disabled {
   animation-delay: 0.32s;
 }
 
+/* ------------------------------------------ reveal ao rolar (scroll) --- */
+
+.reveal {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 0.6s ease-out, translate 0.6s ease-out;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.reveal-stagger > * {
+  opacity: 0;
+  translate: 0 1rem;
+  transition: opacity 0.5s ease-out, translate 0.5s ease-out;
+}
+
+.reveal-stagger.revealed > * {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(var(--i, 0) * 0.07s);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -595,6 +626,12 @@ button.primary:disabled {
   *::before {
     animation: none !important;
     transition: none !important;
+  }
+
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1;
+    translate: 0 0;
   }
 
   .links a:hover,

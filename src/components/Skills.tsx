@@ -1,5 +1,6 @@
 import { api } from "../lib/api.ts";
 import { useApi } from "../hooks/useApi.ts";
+import { useReveal } from "../hooks/useReveal.ts";
 import type { Skill } from "../types.ts";
 import { Section } from "./Section.tsx";
 import { Empty, ErrorNote, Loading } from "./State.tsx";
@@ -28,8 +29,18 @@ export function Skills() {
       {skills?.length === 0 && <Empty message="Nenhuma skill cadastrada." />}
 
       {skills && skills.length > 0 && (
-        <div className="skill-groups">
-          {groupByCategory(skills).map(([label, group]) => (
+        <SkillGroups skills={skills} />
+      )}
+    </Section>
+  );
+}
+
+function SkillGroups({ skills }: { skills: Skill[] }) {
+  const ref = useReveal<HTMLDivElement>(1);
+
+  return (
+    <div ref={ref} className="skill-groups reveal-stagger">
+      {groupByCategory(skills).map(([label, group]) => (
             <div key={label} className="skill-group">
               <h3>{label}</h3>
               <ul className="tags">
@@ -40,9 +51,7 @@ export function Skills() {
                 ))}
               </ul>
             </div>
-          ))}
-        </div>
-      )}
-    </Section>
+      ))}
+    </div>
   );
 }

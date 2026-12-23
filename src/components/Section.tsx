@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useReveal } from "../hooks/useReveal.ts";
 
 type Props = {
   id: string;
@@ -7,8 +8,15 @@ type Props = {
 };
 
 export function Section({ id, title, children }: Props) {
+  const ref = useReveal<HTMLElement>();
+
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-title`}>
+    <section
+      ref={ref}
+      id={id}
+      className="section reveal"
+      aria-labelledby={`${id}-title`}
+    >
       <h2 id={`${id}-title`} className="section-title">
         {title}
       </h2>

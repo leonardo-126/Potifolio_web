@@ -47,6 +47,21 @@ function SkillGroups({ skills }: { skills: Skill[] }) {
                 {group.map((skill) => (
                   <li key={skill.id} className="tag">
                     {skill.name}
+                    {skill.level > 0 && (
+                      <span
+                        className="skill-bar"
+                        role="meter"
+                        aria-label={`Nível ${skill.level} de 5`}
+                        aria-valuenow={skill.level}
+                        aria-valuemin={1}
+                        aria-valuemax={5}
+                      >
+                        <span
+                          className="skill-bar-fill"
+                          style={{ width: `${(skill.level / 5) * 100}%` }}
+                        />
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

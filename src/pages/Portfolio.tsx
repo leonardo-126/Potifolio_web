@@ -7,6 +7,7 @@ import { Projects } from "../components/Projects.tsx";
 import { ScrollToTop } from "../components/ScrollToTop.tsx";
 import { SiteNav } from "../components/SiteNav.tsx";
 import { Skills } from "../components/Skills.tsx";
+import { Stats } from "../components/Stats.tsx";
 import { useScrollToHash } from "../hooks/useScrollToHash.ts";
 
 export function Portfolio() {
@@ -19,6 +20,7 @@ export function Portfolio() {
 
       <div className="page">
         <Hero />
+        <Stats />
 
         <main>
           <Projects />

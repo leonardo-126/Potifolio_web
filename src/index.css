@@ -1,15 +1,31 @@
-:root {
+:root,
+[data-theme="dark"] {
   --bg: #08060d;
   --surface: #120f1c;
   --border: #ffffff1a;
   --text: #f2f0f7;
   --muted: #9c96b4;
   --accent: #aa3bff;
+  --nav-bg: #08060dcc;
+  --dot-color: 170, 59, 255;
 
   color-scheme: dark;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="light"] {
+  --bg: #f8f6fc;
+  --surface: #ffffff;
+  --border: #0000001a;
+  --text: #1a1625;
+  --muted: #6b6480;
+  --accent: #8b1fd9;
+  --nav-bg: #f8f6fccc;
+  --dot-color: 139, 31, 217;
+
+  color-scheme: light;
 }
 
 * {

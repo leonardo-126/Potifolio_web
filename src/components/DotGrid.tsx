@@ -13,6 +13,14 @@ export function DotGrid() {
     let raf: number;
     let mouse = { x: -1000, y: -1000 };
 
+    function readDotColor() {
+      return getComputedStyle(document.documentElement)
+        .getPropertyValue("--dot-color")
+        .trim() || "170, 59, 255";
+    }
+
+    let dotColor = readDotColor();
+
     function resize() {
       const dpr = window.devicePixelRatio || 1;
       canvas!.width = canvas!.offsetWidth * dpr;
@@ -26,6 +34,10 @@ export function DotGrid() {
 
     function onMouseLeave() {
       mouse = { x: -1000, y: -1000 };
+    }
+
+    function onStorage() {
+      dotColor = readDotColor();
     }
 
     const GAP = 32;
@@ -56,7 +68,7 @@ export function DotGrid() {
 
           ctx!.beginPath();
           ctx!.arc(x, y, r, 0, Math.PI * 2);
-          ctx!.fillStyle = `rgba(170, 59, 255, ${alpha})`;
+          ctx!.fillStyle = `rgba(${dotColor}, ${alpha})`;
           ctx!.fill();
         }
       }
@@ -68,12 +80,14 @@ export function DotGrid() {
     draw();
 
     window.addEventListener("resize", resize);
+    window.addEventListener("storage", onStorage);
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("storage", onStorage);
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
     };

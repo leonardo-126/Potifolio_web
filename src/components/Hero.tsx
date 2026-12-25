@@ -1,9 +1,11 @@
 import { api } from "../lib/api.ts";
 import { useApi } from "../hooks/useApi.ts";
+import { useTypewriter } from "../hooks/useTypewriter.ts";
 import { ErrorNote, Loading } from "./State.tsx";
 
 export function Hero() {
   const { data: profile, error, loading } = useApi(api.getProfile);
+  const { displayed, done } = useTypewriter(profile?.headline ?? "", 50, 600);
 
   return (
     <header id="inicio" className="hero">
@@ -17,7 +19,10 @@ export function Hero() {
               {profile.availability_note ?? "Disponível para novos projetos"}
             </span>
           )}
-          <span className="role">{profile.headline}</span>
+          <span className="role" aria-label={profile.headline}>
+            {displayed}
+            <span className={`cursor ${done ? "cursor-blink" : ""}`} aria-hidden="true">|</span>
+          </span>
           <h1>{profile.name}</h1>
           <p>{profile.bio}</p>
 

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useSecaoAtual } from "../hooks/useSecaoAtual.ts";
+import { ThemeToggle } from "./ThemeToggle.tsx";
 
 /** Os ids batem com os das `Section` do portfólio, na mesma ordem. */
 const SECOES = [
@@ -11,13 +12,6 @@ const SECOES = [
 
 const IDS = SECOES.map((secao) => secao.id);
 
-/**
- * Barra fixa do site público. Os links levam a `/#secao` (e não só `#secao`)
- * para funcionarem também fora da página inicial, como na página de um projeto.
- *
- * O link da seção que está na tela fica marcado com `aria-current`, que também
- * é o gancho do destaque no CSS.
- */
 export function SiteNav() {
   const atual = useSecaoAtual(IDS);
 
@@ -33,6 +27,7 @@ export function SiteNav() {
             {secao.label}
           </Link>
         ))}
+        <ThemeToggle />
       </nav>
     </header>
   );

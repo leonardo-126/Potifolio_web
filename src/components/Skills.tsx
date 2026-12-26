@@ -3,7 +3,15 @@ import { useApi } from "../hooks/useApi.ts";
 import { useReveal } from "../hooks/useReveal.ts";
 import type { Skill } from "../types.ts";
 import { Section } from "./Section.tsx";
-import { Empty, ErrorNote, Loading } from "./State.tsx";
+import { Empty, ErrorNote, SkillsSkeleton } from "./State.tsx";
+
+const LEVEL_LABELS: Record<number, string> = {
+  1: "Iniciante",
+  2: "Básico",
+  3: "Intermediário",
+  4: "Avançado",
+  5: "Especialista",
+};
 
 /** Mantém a ordem que a API devolveu, agrupando por categoria. */
 function groupByCategory(skills: Skill[]): [string, Skill[]][] {
@@ -24,7 +32,7 @@ export function Skills() {
 
   return (
     <Section id="skills" title="Tecnologias">
-      {loading && <Loading />}
+      {loading && <SkillsSkeleton />}
       {error && <ErrorNote message={error} />}
       {skills?.length === 0 && <Empty message="Nenhuma skill cadastrada." />}
 
@@ -45,13 +53,17 @@ function SkillGroups({ skills }: { skills: Skill[] }) {
               <h3>{label}</h3>
               <ul className="tags">
                 {group.map((skill) => (
-                  <li key={skill.id} className="tag">
+                  <li
+                    key={skill.id}
+                    className="tag tag-skill"
+                    data-tooltip={skill.level > 0 ? LEVEL_LABELS[skill.level] : undefined}
+                  >
                     {skill.name}
                     {skill.level > 0 && (
                       <span
                         className="skill-bar"
                         role="meter"
-                        aria-label={`Nível ${skill.level} de 5`}
+                        aria-label={`${LEVEL_LABELS[skill.level]} — nível ${skill.level} de 5`}
                         aria-valuenow={skill.level}
                         aria-valuemin={1}
                         aria-valuemax={5}

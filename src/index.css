@@ -10,7 +10,7 @@
   --dot-color: 170, 59, 255;
 
   color-scheme: dark;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -37,6 +37,7 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 a {

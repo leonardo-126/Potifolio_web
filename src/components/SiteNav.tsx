@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useSecaoAtual } from "../hooks/useSecaoAtual.ts";
+import { ScrollProgress } from "./ScrollProgress.tsx";
 import { ThemeToggle } from "./ThemeToggle.tsx";
 
 /** Os ids batem com os das `Section` do portfólio, na mesma ordem. */
@@ -29,6 +30,7 @@ export function SiteNav() {
         ))}
         <ThemeToggle />
       </nav>
+      <ScrollProgress />
     </header>
   );
 }

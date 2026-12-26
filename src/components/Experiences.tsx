@@ -3,7 +3,7 @@ import { useApi } from "../hooks/useApi.ts";
 import { useReveal } from "../hooks/useReveal.ts";
 import type { Experience } from "../types.ts";
 import { Section } from "./Section.tsx";
-import { Empty, ErrorNote, Loading } from "./State.tsx";
+import { Empty, ErrorNote, TimelineSkeleton } from "./State.tsx";
 
 const monthYear = new Intl.DateTimeFormat("pt-BR", {
   month: "short",
@@ -25,7 +25,7 @@ export function Experiences() {
 
   return (
     <Section id="experiencia" title="Experiência">
-      {loading && <Loading />}
+      {loading && <TimelineSkeleton />}
       {error && <ErrorNote message={error} />}
       {experiences?.length === 0 && (
         <Empty message="Nenhuma experiência cadastrada." />
@@ -44,8 +44,11 @@ function Timeline({ experiences }: { experiences: Experience[] }) {
   return (
     <ol ref={ref} className="timeline reveal-stagger">
       {experiences.map((experience) => (
-            <li key={experience.id} className="timeline-item">
-              <span className="period">{period(experience)}</span>
+            <li key={experience.id} className={`timeline-item${experience.current ? " timeline-current" : ""}`}>
+              <span className="period">
+                {period(experience)}
+                {experience.current && <span className="badge-current">Atual</span>}
+              </span>
 
               <h3>
                 {experience.role}

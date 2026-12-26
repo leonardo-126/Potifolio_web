@@ -6,7 +6,7 @@ import type { Project } from "../types.ts";
 import { useReveal } from "../hooks/useReveal.ts";
 import { Cover } from "./Cover.tsx";
 import { Section } from "./Section.tsx";
-import { Empty, ErrorNote, Loading } from "./State.tsx";
+import { CardsSkeleton, Empty, ErrorNote } from "./State.tsx";
 
 type Tech = { slug: string; name: string; count: number };
 
@@ -71,7 +71,7 @@ export function Projects() {
 
   return (
     <Section id="projetos" title="Projetos">
-      {loading && <Loading />}
+      {loading && <CardsSkeleton />}
       {error && <ErrorNote message={error} />}
       {projects?.length === 0 && <Empty message="Nenhum projeto publicado." />}
 

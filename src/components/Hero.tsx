@@ -1,7 +1,7 @@
 import { api } from "../lib/api.ts";
 import { useApi } from "../hooks/useApi.ts";
 import { useTypewriter } from "../hooks/useTypewriter.ts";
-import { ErrorNote, Loading } from "./State.tsx";
+import { ErrorNote, HeroSkeleton } from "./State.tsx";
 
 export function Hero() {
   const { data: profile, error, loading } = useApi(api.getProfile);
@@ -9,7 +9,7 @@ export function Hero() {
 
   return (
     <header id="inicio" className="hero">
-      {loading && <Loading label="Carregando perfil…" />}
+      {loading && <HeroSkeleton />}
       {error && <ErrorNote message={error} />}
 
       {profile && (
@@ -23,7 +23,7 @@ export function Hero() {
             {displayed}
             <span className={`cursor ${done ? "cursor-blink" : ""}`} aria-hidden="true">|</span>
           </span>
-          <h1>{profile.name}</h1>
+          <h1 className="hero-name">{profile.name}</h1>
           <p>{profile.bio}</p>
 
           <nav className="links" aria-label="Contato">

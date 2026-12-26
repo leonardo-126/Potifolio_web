@@ -1,15 +1,23 @@
 import { Link } from "react-router";
+import { DotGrid } from "../components/DotGrid.tsx";
+import { SiteNav } from "../components/SiteNav.tsx";
 
 export function NotFound() {
   return (
-    <div className="page centered">
-      <div className="panel-card">
-        <h1>404</h1>
-        <p>Esta página não existe.</p>
-        <Link className="primary" to="/">
-          Voltar ao início
-        </Link>
+    <>
+      <SiteNav />
+      <DotGrid />
+
+      <div className="page not-found">
+        <span className="not-found-code">404</span>
+        <h1>Página não encontrada</h1>
+        <p>O endereço pode ter mudado ou a página nunca existiu.</p>
+        <nav className="links">
+          <Link className="primary" to="/">
+            Voltar ao início
+          </Link>
+        </nav>
       </div>
-    </div>
+    </>
   );
 }

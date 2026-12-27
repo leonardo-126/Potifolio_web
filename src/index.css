@@ -45,6 +45,10 @@ a {
   text-decoration: none;
 }
 
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::selection {
   background: var(--accent);
   color: #fff;

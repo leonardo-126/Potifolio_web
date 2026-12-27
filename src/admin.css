@@ -323,3 +323,77 @@ button.primary:disabled {
 .state-ok {
   color: #3ddc97;
 }
+
+/* ------------------------------------------------------- responsive --- */
+
+@media (max-width: 640px) {
+  .admin {
+    padding: 1rem 0.75rem 3rem;
+  }
+
+  .admin-top {
+    gap: 0.5rem;
+  }
+
+  .admin-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex-shrink: 0;
+  }
+
+  .admin-split {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-card {
+    padding: 1.25rem;
+  }
+
+  .panel-card h1,
+  .panel-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .admin-list li {
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .repeater-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .repeater-row input {
+    flex-basis: auto;
+  }
+
+  .inbox-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inbox-tools .filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .inbox-tools .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .login {
+    width: calc(100% - 2rem);
+    margin-inline: auto;
+  }
+}
